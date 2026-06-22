@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>汉字意象生成器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workbench" aria-label="汉字与中华传统文化意象生成器">
+        <aside class="control-panel">
+          <div class="title-group">
+            <p class="eyebrow">字生万象</p>
+            <h1>输入一字，生成一幅古风意象</h1>
+          </div>
+
+          <form class="prompt-form" id="promptForm">
+            <label class="input-wrap" for="promptInput">
+              <span>汉字</span>
+              <input
+                id="promptInput"
+                type="text"
+                value="雪"
+                maxlength="4"
+                autocomplete="off"
+                placeholder="如：山、水、月、松、竹、雪"
+              />
+            </label>
+            <button class="submit-button" id="submitButton" type="submit">生成意象</button>
+          </form>
+
+          <div class="quick-picks" aria-label="传统意象示例">
+            <button type="button" data-prompt="山">山</button>
+            <button type="button" data-prompt="水">水</button>
+            <button type="button" data-prompt="月">月</button>
+            <button type="button" data-prompt="松">松</button>
+            <button type="button" data-prompt="竹">竹</button>
+            <button type="button" data-prompt="雪">雪</button>
+          </div>
+
+          <div class="culture-notes" aria-label="文化线索">
+            <span>诗词题跋</span>
+            <span>水墨留白</span>
+            <span>朱印雅章</span>
+          </div>
+
+          <section class="evolution-panel" aria-label="字形演化">
+            <div class="evolution-head">
+              <span class="panel-label">字形演化</span>
+              <strong id="evolutionCharacter">雪</strong>
+            </div>
+            <div class="evolution-track" id="evolutionTrack">
+              <div class="glyph-stage oracle" id="oracleGlyphStage">
+                <span class="glyph-form oracle-form" id="oracleGlyphForm">雪</span>
+                <span class="glyph-name">甲骨文</span>
+              </div>
+              <div class="glyph-stage traditional">
+                <span class="glyph-form" id="traditionalGlyphForm">雪</span>
+                <span class="glyph-name">繁体字</span>
+              </div>
+              <div class="glyph-stage simplified">
+                <span class="glyph-form">雪</span>
+                <span class="glyph-name">简体字</span>
+              </div>
+            </div>
+            <div class="oracle-source" id="oracleSource">甲骨文图片：等待搜索 guziti.cn</div>
+            <p class="evolution-note">优先在 guziti.cn 按汉字搜索真实图片；未搜到时使用 https://www.guziti.cn/images/[该文字的拼音].png 直链。</p>
+          </section>
+
+          <div class="model-panel" aria-live="polite">
+            <div>
+              <span class="panel-label">生成状态</span>
+              <strong id="modelStatus">准备生成</strong>
+            </div>
+            <div>
+              <span class="panel-label">图像模型</span>
+              <strong id="modelName">gpt-image-2</strong>
+            </div>
+          </div>
+        </aside>
+
+        <section class="stage-panel">
+          <div class="space-stage" id="spaceStage">
+            <img id="sceneImage" alt="AI 生成的汉字古风意象图" />
+            <div class="empty-state" id="emptyState">
+              <strong>雪</strong>
+              <span>选择或输入一个汉字，生成含诗词题跋的古风意象图。</span>
+            </div>
+            <div class="loading-layer" id="loadingLayer">
+              <span></span>
+              <strong>铺纸研墨，生成中</strong>
+            </div>
+          </div>
+
+          <div class="result-bar">
+            <div>
+              <span class="panel-label">当前汉字</span>
+              <strong id="promptLabel">雪</strong>
+            </div>
+            <p id="sceneCaption">等待提交生成。</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
